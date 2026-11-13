@@ -9,10 +9,16 @@ class RestockRequest extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['product_id', 'quantity', 'status'];
+    protected $fillable = [
+        'user_id',
+        'product_name',
+        'quantity',
+        'reason',
+        'status',
+    ];
 
-    public function product()
+    public function user()
     {
-        return $this->belongsTo(Product::class);
+        return $this->belongsTo(User::class);
     }
 }

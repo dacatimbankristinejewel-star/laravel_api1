@@ -10,9 +10,11 @@ return new class extends Migration
     {
         Schema::create('restock_requests', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('product_id')->constrained()->onDelete('cascade');
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->string('product_name');
             $table->integer('quantity');
-            $table->string('status')->default('pending');
+            $table->text('reason')->nullable();
+            $table->string('status')->default('pending'); // pending, approved, rejected
             $table->timestamps();
         });
     }
