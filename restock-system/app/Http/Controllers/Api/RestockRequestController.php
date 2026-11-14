@@ -4,13 +4,14 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\RestockRequest;
+use App\Http\Resources\V1\RestockRequestResource;
 use Illuminate\Http\Request;
 
 class RestockRequestController extends Controller
 {
     public function index()
     {
-        return response()->json(RestockRequest::all(), 200);
+        return RestockRequestResource::collection(RestockRequest::paginate());
     }
 
     public function store(Request $request)
@@ -26,32 +27,23 @@ class RestockRequestController extends Controller
             'user_id' => auth()->id() ?? 1,
         ]);
 
-        return response()->json([
-            'message' => 'Restock request created successfully',
-            'data' => $restockRequest
-        ], 201);
+        return new RestockRequestResource($restockRequest);
     }
 
-    public function show($id)
+    public function show(RestockRequest $restockRequest)
     {
-        $restockRequest = RestockRequest::findOrFail($id);
-        return response()->json($restockRequest, 200);
+        return new RestockRequestResource($restockRequest);
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, RestockRequest $restockRequest)
     {
-        $restockRequest = RestockRequest::findOrFail($id);
         $restockRequest->update($request->all());
 
-        return response()->json([
-            'message' => 'Restock request updated successfully',
-            'data' => $restockRequest
-        ], 200);
+        return new RestockRequestResource($restockRequest);
     }
 
-    public function destroy($id)
+    public function destroy(RestockRequest $restockRequest)
     {
-        $restockRequest = RestockRequest::findOrFail($id);
         $restockRequest->delete();
 
         return response()->json([
