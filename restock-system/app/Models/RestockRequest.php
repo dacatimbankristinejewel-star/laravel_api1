@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo; // Idinagdag ang import na ito
 
 class RestockRequest extends Model
 {
@@ -17,7 +18,10 @@ class RestockRequest extends Model
         'status',
     ];
 
-    public function user()
+    /**
+     * A restock request belongs to a user.
+     */
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }

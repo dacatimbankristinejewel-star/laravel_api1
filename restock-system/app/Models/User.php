@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany; // <--- 1. Idagdag itong import sa taas
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
@@ -17,6 +18,14 @@ class User extends Authenticatable implements JWTSubject
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+
+    /**
+     * The restock requests written by this user (one user has many restock requests).
+     */
+    public function restockRequests(): HasMany // <--- 2. Idagdag ang method na ito rito
+    {
+        return $this->hasMany(RestockRequest::class);
+    }
 
     /**
      * Get the attributes that should be cast.

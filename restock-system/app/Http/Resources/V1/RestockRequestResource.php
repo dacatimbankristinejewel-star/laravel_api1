@@ -20,8 +20,11 @@ class RestockRequestResource extends JsonResource
             'attributes' => [
                 'product_name' => $this->product_name,
                 'quantity' => $this->quantity,
-                'created_at' => $this->created_at,
-                'updated_at' => $this->updated_at,
+                'reason' => $this->reason,
+                'status' => $this->status,
+                // Ipinapakita lamang ang dates kapag hindi nasa index/list view
+                'created_at' => $this->when(! $request->routeIs(['restock-requests.index']), $this->created_at),
+                'updated_at' => $this->when(! $request->routeIs(['restock-requests.index']), $this->updated_at),
             ],
             'relationships' => [
                 'user' => [
