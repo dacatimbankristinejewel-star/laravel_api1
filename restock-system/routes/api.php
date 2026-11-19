@@ -2,8 +2,8 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\AuthController;
-use App\Http\Controllers\Api\RestockRequestController;
+use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\RestockRequestController;
 use App\Http\Controllers\Api\V1\AuthorsController;
 
 Route::get('/user', function (Request $request) {
