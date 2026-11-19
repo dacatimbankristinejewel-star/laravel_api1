@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Api\V1\APIController;
 use App\Http\Filters\V1\RestockRequestFilter;
+use App\Http\Requests\Api\V1\StoreRestockRequest;
 use App\Http\Resources\V1\RestockRequestResource;
 use App\Models\RestockRequest;
 use Illuminate\Http\Request;
@@ -17,24 +18,11 @@ class RestockRequestController extends APIController
         );
     }
 
-    public function store(Request $request)
+    public function store(StoreRestockRequest $request)
     {
-        $validated = $request->validate([
-            'product_name' => 'required|string',
-            'quantity' => 'required|integer|min:1',
-            'reason' => 'sometimes|string',
-            'status' => 'sometimes|string',
-        ]);
-
-        $restockRequest = RestockRequest::create([
-            'product_name' => $request->product_name,
-            'quantity' => $request->quantity,
-            'reason' => $request->reason,
-            'status' => $request->status ?? 'pending',
-            'user_id' => auth()->id() ?? 1,
-        ]);
-
-        return new RestockRequestResource($restockRequest);
+        return new RestockRequestResource(
+            RestockRequest::create($request->mappedAttributes())
+        );
     }
 
     public function show(RestockRequest $restockRequest)
