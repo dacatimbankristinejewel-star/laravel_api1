@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\RestockRequestController;
 use App\Http\Controllers\Api\V1\AuthorsController;
+use App\Http\Controllers\Api\V1\UserRestockRequestsController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -25,5 +26,8 @@ Route::group(['prefix' => 'v1'], function ($router) {
 
         // Authors Read-Only Routes (Index & Show)
         Route::apiResource('authors', AuthorsController::class)->only(['index', 'show']);
+
+        // Restock Requests of one user: GET /api/v1/users/{user}/restock-requests
+        Route::apiResource('users.restock-requests', UserRestockRequestsController::class)->only(['index']);
     });
 });
