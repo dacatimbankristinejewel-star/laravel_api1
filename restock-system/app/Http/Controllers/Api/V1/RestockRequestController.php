@@ -3,19 +3,18 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Api\V1\APIController;
-use App\Models\RestockRequest;
+use App\Http\Filters\V1\RestockRequestFilter;
 use App\Http\Resources\V1\RestockRequestResource;
+use App\Models\RestockRequest;
 use Illuminate\Http\Request;
 
 class RestockRequestController extends APIController
 {
-    public function index()
+    public function index(RestockRequestFilter $filters)
     {
-        if ($this->include('user')) {
-            return RestockRequestResource::collection(RestockRequest::with('user')->paginate());
-        }
-
-        return RestockRequestResource::collection(RestockRequest::paginate());
+        return RestockRequestResource::collection(
+            RestockRequest::filter($filters)->paginate()
+        );
     }
 
     public function store(Request $request)
