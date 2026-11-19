@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Http\Filters\V1\AuthorFilter;
 use App\Http\Resources\V1\UserResource;
 use App\Models\User;
 
@@ -10,14 +11,11 @@ class AuthorsController extends APIController
     /**
      * Read-only view of the users who have written restock requests (the authors).
      */
-    public function index()
+    public function index(AuthorFilter $filters)
     {
-        // Kung may kasamang ?include=restock-requests sa URL
-        if ($this->include('restock-requests')) {
-            return UserResource::collection(User::has('restockRequests')->with('restockRequests')->paginate());
-        }
-
-        return UserResource::collection(User::has('restockRequests')->paginate());
+        return UserResource::collection(
+            User::has('restockRequests')->filter($filters)->paginate()
+        );
     }
 
     public function show(User $author)

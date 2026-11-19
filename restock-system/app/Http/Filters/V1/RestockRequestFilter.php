@@ -4,6 +4,14 @@ namespace App\Http\Filters\V1;
 
 class RestockRequestFilter extends QueryFilter
 {
+    protected array $sortable = [
+        'productName' => 'product_name',
+        'quantity',
+        'status',
+        'createdAt' => 'created_at',
+        'updatedAt' => 'updated_at',
+    ];
+
     public function createdAt($value)
     {
         $dates = explode(',', $value);
