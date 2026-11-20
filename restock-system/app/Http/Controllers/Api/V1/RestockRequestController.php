@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\APIController;
 use App\Http\Filters\V1\RestockRequestFilter;
 use App\Http\Requests\Api\V1\ReplaceRestockRequest;
 use App\Http\Requests\Api\V1\StoreRestockRequest;
+use App\Http\Requests\Api\V1\UpdateRestockRequest;
 use App\Http\Resources\V1\RestockRequestResource;
 use App\Models\RestockRequest;
 use Illuminate\Http\Request;
@@ -35,9 +36,9 @@ class RestockRequestController extends APIController
         return new RestockRequestResource($restockRequest);
     }
 
-    public function update(Request $request, RestockRequest $restockRequest)
+    public function update(UpdateRestockRequest $request, RestockRequest $restockRequest)
     {
-        $restockRequest->update($request->all());
+        $restockRequest->update($request->mappedAttributes());
 
         return new RestockRequestResource($restockRequest);
     }
