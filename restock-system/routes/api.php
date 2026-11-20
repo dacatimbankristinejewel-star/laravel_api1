@@ -29,5 +29,7 @@ Route::group(['prefix' => 'v1'], function ($router) {
 
         // Restock Requests of one user: GET /api/v1/users/{user}/restock-requests
         Route::apiResource('users.restock-requests', UserRestockRequestsController::class)->only(['index']);
+
+        Route::put('restock-requests/{restockRequest}', [RestockRequestController::class, 'replace']);
     });
 });
