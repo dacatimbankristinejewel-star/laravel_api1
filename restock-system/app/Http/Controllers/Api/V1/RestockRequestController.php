@@ -45,8 +45,6 @@ class RestockRequestController extends APIController
     {
         $restockRequest->delete();
 
-        return response()->json([
-            'message' => 'Restock request deleted successfully'
-        ], 200);
+        return $this->ok('Restock request successfully deleted');
     }
 }
