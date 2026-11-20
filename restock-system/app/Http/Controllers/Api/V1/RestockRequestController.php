@@ -38,9 +38,13 @@ class RestockRequestController extends APIController
 
     public function update(UpdateRestockRequest $request, RestockRequest $restockRequest)
     {
-        $restockRequest->update($request->mappedAttributes());
+        if ($this->isAble('update', $restockRequest)) {
+            $restockRequest->update($request->mappedAttributes());
 
-        return new RestockRequestResource($restockRequest);
+            return new RestockRequestResource($restockRequest);
+        }
+
+        return $this->notAuthorized('You are not authorized to update that resource.');
     }
 
     public function replace(ReplaceRestockRequest $request, RestockRequest $restockRequest)
