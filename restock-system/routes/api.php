@@ -27,8 +27,16 @@ Route::group(['prefix' => 'v1'], function ($router) {
         // Authors Read-Only Routes (Index & Show)
         Route::apiResource('authors', AuthorsController::class)->only(['index', 'show']);
 
-        // Restock Requests of one user: GET /api/v1/users/{user}/restock-requests
-        Route::apiResource('users.restock-requests', UserRestockRequestsController::class)->only(['index']);
+        // Restock Requests of one user: /api/v1/users/{user}/restock-requests
+        Route::apiResource('users.restock-requests', UserRestockRequestsController::class)
+            ->only(['index', 'store', 'destroy'])
+            ->scoped();
+
+        Route::put('users/{user}/restock-requests/{restockRequest}', [UserRestockRequestsController::class, 'replace'])
+            ->scopeBindings();
+
+        Route::patch('users/{user}/restock-requests/{restockRequest}', [UserRestockRequestsController::class, 'update'])
+            ->scopeBindings();
 
         Route::put('restock-requests/{restockRequest}', [RestockRequestController::class, 'replace']);
 
