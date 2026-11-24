@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\Api\V1;
 
+use App\Permissions\V1\Abilities;
+
 class StoreRestockRequest extends BaseRestockRequest
 {
     public function authorize(): bool
@@ -15,7 +17,7 @@ class StoreRestockRequest extends BaseRestockRequest
             ? 'data.relationships.user.data.id'
             : 'user';
 
-        return [
+        $rules = [
             'data' => 'required|array',
             'data.attributes' => 'required|array',
             'data.attributes.productName' => 'required|string',
@@ -24,6 +26,14 @@ class StoreRestockRequest extends BaseRestockRequest
             'data.attributes.status' => 'required|string|in:pending,approved,rejected',
             $userIdAttr => 'required|integer|exists:users,id',
         ];
+
+        $user = $this->user();
+
+        if ($user && $user->tokenCan(Abilities::CreateOwnRestockRequest)) {
+            $rules[$userIdAttr] .= '|size:' . $user->id;
+        }
+
+        return $rules;
     }
 
     protected function prepareForValidation(): void
