@@ -22,9 +22,13 @@ class RestockRequestController extends APIController
 
     public function store(StoreRestockRequest $request)
     {
-        return new RestockRequestResource(
-            RestockRequest::create($request->mappedAttributes())
-        );
+        if ($this->isAble('store', RestockRequest::class)) {
+            return new RestockRequestResource(
+                RestockRequest::create($request->mappedAttributes())
+            );
+        }
+
+        return $this->notAuthorized('You are not authorized to create that resource.');
     }
 
     public function show(RestockRequest $restockRequest)
@@ -49,15 +53,23 @@ class RestockRequestController extends APIController
 
     public function replace(ReplaceRestockRequest $request, RestockRequest $restockRequest)
     {
-        $restockRequest->update($request->mappedAttributes());
+        if ($this->isAble('replace', $restockRequest)) {
+            $restockRequest->update($request->mappedAttributes());
 
-        return new RestockRequestResource($restockRequest);
+            return new RestockRequestResource($restockRequest);
+        }
+
+        return $this->notAuthorized('You are not authorized to replace that resource.');
     }
 
     public function destroy(RestockRequest $restockRequest)
     {
-        $restockRequest->delete();
+        if ($this->isAble('delete', $restockRequest)) {
+            $restockRequest->delete();
 
-        return $this->ok('Restock request successfully deleted');
+            return $this->ok('Restock request successfully deleted');
+        }
+
+        return $this->notAuthorized('You are not authorized to delete that resource.');
     }
 }
